@@ -1,0 +1,1531 @@
+/* Scoped styles for DashboardView, TaskFolderView, and TaskRow
+   Ultra-clean light-first Apple + Notion + Linear aesthetic with full dark mode support */
+
+:root {
+  --folio-emerald: #10b981;
+  --folio-sky: #0ea5e9;
+  --folio-amber: #f59e0b;
+  --folio-rose: #ef4444;
+  --folio-slate: #9ca3af;
+  --folio-cta-bg: #18181b;
+  --folio-cta-fg: #ffffff;
+  --folio-column-bg: #f9f9fb;
+  --folio-card-bg: #ffffff;
+  --folio-card-border: #e8e8ed;
+  --folio-chip-bg: #f3f4f6;
+}
+
+[data-theme='dark'] {
+  --folio-cta-bg: #f4f4f5;
+  --folio-cta-fg: #18181b;
+  --folio-column-bg: rgba(255, 255, 255, 0.03);
+  --folio-card-bg: var(--bg-elevated, #232326);
+  --folio-card-border: var(--border-subtle, rgba(255, 255, 255, 0.08));
+  --folio-chip-bg: rgba(255, 255, 255, 0.07);
+}
+
+/* ==========================================================================
+   Page Container
+   ========================================================================== */
+
+.folio-view-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  width: 100%;
+  background: var(--bg-canvas, #ffffff);
+}
+
+/* ==========================================================================
+   Hero Header
+   ========================================================================== */
+
+.folio-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 28px 16px;
+}
+
+.folio-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  flex: 1;
+}
+
+.folio-hero-icon-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 10px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  font-size: 20px;
+  color: var(--text-secondary, #6e6e73);
+  padding: 0;
+  cursor: default;
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
+}
+
+.folio-hero-icon-tile.is-interactive {
+  cursor: pointer;
+}
+
+.folio-hero-icon-tile.is-interactive:hover {
+  border-color: color-mix(in srgb, var(--text-primary, #18181b) 20%, transparent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.folio-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.folio-hero-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.folio-hero-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--text-primary, #18181b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folio-hero-title-input {
+  min-width: 120px;
+  max-width: 420px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  color: var(--text-primary, #18181b);
+  padding: 1px 6px;
+  margin-left: -6px;
+  border-radius: 6px;
+  outline: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.folio-hero-title-input:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.03));
+}
+
+.folio-hero-title-input:focus {
+  background: var(--folio-card-bg);
+  border-color: var(--border-subtle, #e4e4e7);
+}
+
+.folio-hero-title-input.is-completed {
+  text-decoration: line-through;
+  color: var(--text-tertiary, #8e8e93);
+}
+
+.folio-hero-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary, #71717a);
+  background: var(--folio-chip-bg);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.folio-hero-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary, #71717a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 580px;
+}
+
+.folio-hero-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.folio-progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+  font-size: 12.5px;
+  color: var(--text-secondary, #71717a);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-progress-pill-bar {
+  width: 60px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--border-subtle, #e4e4e7);
+  overflow: hidden;
+}
+
+.folio-progress-pill-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--folio-emerald);
+  transition: width 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.folio-progress-pill-stat {
+  font-weight: 650;
+  color: var(--text-primary, #18181b);
+}
+
+.folio-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  border: none;
+  background: var(--folio-cta-bg);
+  color: var(--folio-cta-fg);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 140ms ease, transform 120ms ease;
+}
+
+.folio-primary-cta:hover {
+  opacity: 0.88;
+}
+
+.folio-primary-cta:active {
+  transform: scale(0.98);
+}
+
+/* ==========================================================================
+   View Tabs & Filter Toolbar
+   ========================================================================== */
+
+.folio-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 28px 12px;
+  border-bottom: 1px solid var(--border-subtle, #ebebef);
+}
+
+.folio-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.folio-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #71717a);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.folio-tab-btn:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.04));
+  color: var(--text-primary, #18181b);
+}
+
+.folio-tab-btn.is-active {
+  background: var(--folio-chip-bg);
+  border-color: var(--folio-card-border);
+  color: var(--text-primary, #18181b);
+  font-weight: 600;
+}
+
+.folio-toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.folio-filter-select {
+  height: 31px;
+  padding: 0 26px 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+  color: var(--text-secondary, #52525b);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 120ms ease;
+}
+
+.folio-filter-select:focus {
+  border-color: var(--accent, #18181b);
+  color: var(--text-primary, #18181b);
+}
+
+.folio-filter-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.folio-filter-search-icon {
+  position: absolute;
+  left: 9px;
+  color: var(--text-tertiary, #a1a1aa);
+  pointer-events: none;
+}
+
+.folio-filter-search-input {
+  height: 31px;
+  width: 176px;
+  padding: 0 26px 0 29px;
+  border-radius: 8px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+  color: var(--text-primary, #18181b);
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color 120ms ease, width 150ms ease;
+}
+
+.folio-filter-search-input::placeholder {
+  color: var(--text-tertiary, #a1a1aa);
+}
+
+.folio-filter-search-input:focus {
+  border-color: var(--accent, #18181b);
+  width: 210px;
+}
+
+.folio-filter-clear {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary, #a1a1aa);
+  cursor: pointer;
+  padding: 2px;
+}
+
+.folio-filter-clear:hover {
+  color: var(--text-primary, #18181b);
+}
+
+/* ==========================================================================
+   Kanban Board
+   ========================================================================== */
+
+.folio-board-wrap {
+  flex: 1;
+  padding: 18px 28px 36px;
+  overflow-x: auto;
+}
+
+.folio-board-columns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(248px, 1fr));
+  gap: 14px;
+  align-items: start;
+  min-height: 480px;
+}
+
+.folio-kanban-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 460px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--folio-column-bg);
+  border: 1px solid transparent;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.folio-kanban-col.is-drag-over {
+  border-color: var(--folio-emerald);
+  background: color-mix(in srgb, var(--folio-emerald) 6%, var(--folio-column-bg));
+}
+
+.folio-kanban-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 4px;
+}
+
+.folio-kanban-col-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.folio-status-dot {
+  width: 7px;
+  height: 7px;
+  min-width: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.folio-status-dot.status-backlog {
+  background: var(--folio-slate);
+}
+
+.folio-status-dot.status-todo {
+  background: var(--folio-sky);
+}
+
+.folio-status-dot.status-in_progress {
+  background: var(--folio-amber);
+}
+
+.folio-status-dot.status-done {
+  background: var(--folio-emerald);
+}
+
+.folio-kanban-col-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary, #18181b);
+}
+
+.folio-kanban-col-count {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-tertiary, #a1a1aa);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-col-plus-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary, #a1a1aa);
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.folio-col-plus-btn:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.06));
+  color: var(--text-primary, #18181b);
+}
+
+.folio-kanban-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.folio-col-new-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary, #71717a);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.folio-col-new-trigger:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--text-primary, #18181b);
+}
+
+.folio-col-composer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.folio-col-composer-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #18181b);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+}
+
+.folio-col-composer-input::placeholder {
+  color: var(--text-tertiary, #a1a1aa);
+}
+
+.folio-col-composer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   Kanban Task Card
+   ========================================================================== */
+
+.folio-kcard {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.035);
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 140ms ease,
+    border-color 140ms ease;
+}
+
+.folio-kcard:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+  border-color: color-mix(in srgb, var(--text-primary, #18181b) 16%, transparent);
+}
+
+.folio-kcard.is-done {
+  opacity: 0.78;
+}
+
+.folio-kcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 20px;
+}
+
+.folio-kcard-id-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-tertiary, #71717a);
+}
+
+.folio-priority-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.folio-priority-badge.priority-high {
+  background: color-mix(in srgb, var(--folio-rose) 12%, transparent);
+  color: var(--folio-rose);
+}
+
+.folio-priority-badge.priority-medium {
+  background: color-mix(in srgb, var(--folio-amber) 14%, transparent);
+  color: #d97706;
+}
+
+[data-theme='dark'] .folio-priority-badge.priority-medium {
+  color: var(--folio-amber);
+}
+
+.folio-priority-badge.priority-low {
+  background: color-mix(in srgb, var(--folio-sky) 12%, transparent);
+  color: var(--folio-sky);
+}
+
+.folio-kcard-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--text-primary, #18181b);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.folio-kcard.is-done .folio-kcard-title {
+  text-decoration: line-through;
+  color: var(--text-tertiary, #8e8e93);
+}
+
+.folio-kcard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.folio-kcard-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary, #52525b);
+  background: var(--folio-chip-bg);
+}
+
+.folio-kcard-subtasks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 2px;
+}
+
+.folio-kcard-subtasks-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-secondary, #71717a);
+  font-variant-numeric: tabular-nums;
+}
+
+.folio-kcard-subtasks-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.folio-kcard-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  margin-top: 2px;
+  border-top: 1px solid var(--border-subtle, #f1f1f4);
+}
+
+.folio-status-select {
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-column-bg);
+  color: var(--text-secondary, #52525b);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.folio-status-select:hover {
+  border-color: color-mix(in srgb, var(--text-primary, #18181b) 20%, transparent);
+  color: var(--text-primary, #18181b);
+}
+
+.folio-kcard-footer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-tertiary, #a1a1aa);
+  font-size: 11.5px;
+}
+
+/* ==========================================================================
+   Shared Controls: Checkbox, Pills, Progress Bar, Buttons
+   ========================================================================== */
+
+.folio-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  border-radius: 50%;
+  border: 1.5px solid var(--text-tertiary, #a1a1aa);
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.folio-checkbox:hover {
+  border-color: var(--folio-emerald);
+  background: color-mix(in srgb, var(--folio-emerald) 10%, transparent);
+}
+
+.folio-checkbox:active {
+  transform: scale(0.92);
+}
+
+.folio-checkbox.is-checked {
+  background: var(--folio-emerald);
+  border-color: var(--folio-emerald);
+}
+
+.folio-deadline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  background: var(--folio-chip-bg);
+  color: var(--text-secondary, #52525b);
+}
+
+.folio-deadline-pill.status-today {
+  background: color-mix(in srgb, var(--folio-amber) 15%, transparent);
+  color: #d97706;
+}
+
+[data-theme='dark'] .folio-deadline-pill.status-today {
+  color: var(--folio-amber);
+}
+
+.folio-deadline-pill.status-overdue {
+  background: color-mix(in srgb, var(--folio-rose) 13%, transparent);
+  color: var(--folio-rose);
+}
+
+.folio-deadline-pill.is-completed {
+  background: var(--folio-chip-bg);
+  color: var(--text-tertiary, #a1a1aa);
+}
+
+.folio-priority-dot {
+  width: 6px;
+  height: 6px;
+  min-width: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.folio-priority-dot.priority-high {
+  background: var(--folio-rose);
+}
+
+.folio-priority-dot.priority-medium {
+  background: var(--folio-amber);
+}
+
+.folio-priority-dot.priority-low {
+  background: var(--folio-sky);
+}
+
+.folio-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--border-subtle, #e4e4e7);
+  overflow: hidden;
+}
+
+.folio-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--folio-emerald);
+  transition: width 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ==========================================================================
+   Table / List View & TaskRow
+   ========================================================================== */
+
+.folio-table-wrap {
+  padding: 18px 28px 48px;
+  max-width: 1040px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.folio-table-surface {
+  border-radius: 12px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+  overflow: hidden;
+}
+
+.folio-table-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 14px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary, #a1a1aa);
+  background: var(--folio-column-bg);
+  border-bottom: 1px solid var(--border-subtle, #ebebef);
+}
+
+.folio-task-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.folio-task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle, #f1f1f4);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+  user-select: none;
+}
+
+.folio-task-row:last-child {
+  border-bottom: none;
+}
+
+.folio-task-row:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.025));
+}
+
+.folio-task-row:focus-visible {
+  outline: 2px solid var(--accent, #18181b);
+  outline-offset: -2px;
+}
+
+.folio-task-row-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.folio-task-row-title-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.folio-task-row-emoji {
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.folio-task-row-name {
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--text-primary, #18181b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folio-task-row.is-completed .folio-task-row-name {
+  text-decoration: line-through;
+  color: var(--text-tertiary, #a1a1aa);
+}
+
+.folio-task-row-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--text-tertiary, #a1a1aa);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folio-task-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.folio-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text-secondary, #52525b);
+  background: var(--folio-chip-bg);
+  white-space: nowrap;
+}
+
+.folio-folder-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary, #52525b);
+  background: var(--folio-chip-bg);
+}
+
+.folio-notes-indicator {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-tertiary, #a1a1aa);
+}
+
+.folio-task-row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.folio-row-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary, #a1a1aa);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.folio-task-row:hover .folio-row-icon-btn,
+.folio-task-row:focus-within .folio-row-icon-btn {
+  opacity: 1;
+}
+
+.folio-row-icon-btn:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.06));
+  color: var(--text-primary, #18181b);
+}
+
+.folio-row-icon-btn.is-danger:hover {
+  background: color-mix(in srgb, var(--folio-rose) 12%, transparent);
+  color: var(--folio-rose);
+}
+
+.folio-row-chevron {
+  color: var(--text-tertiary, #a1a1aa);
+  opacity: 0.45;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.folio-task-row:hover .folio-row-chevron {
+  opacity: 0.9;
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   Inline Quick-Add & Buttons
+   ========================================================================== */
+
+.folio-inline-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.folio-inline-add:focus-within {
+  border-color: var(--text-primary, #18181b);
+}
+
+.folio-inline-add-icon {
+  color: var(--text-tertiary, #a1a1aa);
+  flex-shrink: 0;
+}
+
+.folio-inline-add-input {
+  flex: 1;
+  min-width: 120px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #18181b);
+  font-family: inherit;
+  font-size: 13.5px;
+  outline: none;
+  padding: 5px 0;
+}
+
+.folio-inline-add-input::placeholder {
+  color: var(--text-tertiary, #a1a1aa);
+}
+
+.folio-inline-date {
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-column-bg);
+  color: var(--text-secondary, #52525b);
+  font-size: 12px;
+  font-family: inherit;
+  border-radius: 6px;
+  padding: 4px 7px;
+  outline: none;
+  cursor: pointer;
+}
+
+.folio-inline-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: none;
+  background: var(--folio-cta-bg);
+  color: var(--folio-cta-fg);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 140ms ease;
+}
+
+.folio-inline-submit:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.folio-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+  color: var(--text-secondary, #52525b);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.folio-ghost-btn:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.04));
+  color: var(--text-primary, #18181b);
+}
+
+.folio-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  background: var(--folio-chip-bg);
+  color: var(--text-secondary, #71717a);
+}
+
+/* ==========================================================================
+   Empty State
+   ========================================================================== */
+
+.folio-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 48px 24px;
+  border-radius: 12px;
+  border: 1px dashed var(--folio-card-border);
+  color: var(--text-secondary, #71717a);
+  gap: 8px;
+}
+
+.folio-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: var(--folio-chip-bg);
+  color: var(--text-tertiary, #a1a1aa);
+  margin-bottom: 2px;
+}
+
+.folio-empty-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-primary, #18181b);
+}
+
+.folio-empty-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-secondary, #71717a);
+  max-width: 360px;
+}
+
+/* ==========================================================================
+   TaskFolderView: Details / Info Tab & Emoji Picker
+   ========================================================================== */
+
+.folio-emoji-picker-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.folio-emoji-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 40;
+  width: 244px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.folio-emoji-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.folio-emoji-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 100ms ease;
+}
+
+.folio-emoji-option:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.06));
+  transform: scale(1.1);
+}
+
+.folio-emoji-remove {
+  width: 100%;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--folio-card-border);
+  background: transparent;
+  color: var(--text-secondary, #71717a);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.folio-details-wrap {
+  max-width: 780px;
+  width: 100%;
+  padding: 22px 28px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.folio-details-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.folio-complete-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+  color: var(--text-secondary, #52525b);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.folio-complete-pill:hover {
+  border-color: var(--folio-emerald);
+  color: var(--folio-emerald);
+}
+
+.folio-complete-pill.is-completed {
+  background: color-mix(in srgb, var(--folio-emerald) 12%, transparent);
+  border-color: color-mix(in srgb, var(--folio-emerald) 35%, transparent);
+  color: var(--folio-emerald);
+}
+
+.folio-delete-confirm {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px 3px 10px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--folio-rose) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--folio-rose) 25%, transparent);
+  font-size: 12px;
+  color: var(--folio-rose);
+}
+
+.folio-danger-btn {
+  padding: 4px 9px;
+  border-radius: 6px;
+  border: none;
+  background: var(--folio-rose);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.folio-danger-cancel {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #71717a);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.folio-properties {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+}
+
+.folio-prop-row {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  transition: background-color 120ms ease;
+}
+
+.folio-prop-row:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.025));
+}
+
+.folio-prop-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary, #71717a);
+  min-width: 0;
+}
+
+.folio-prop-value {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.folio-prop-input {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary, #18181b);
+  font-family: inherit;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  outline: none;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.folio-prop-input:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.04));
+}
+
+.folio-prop-input:focus {
+  background: var(--folio-card-bg);
+  border-color: var(--text-primary, #18181b);
+}
+
+.folio-priority-pills {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.folio-priority-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary, #71717a);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.folio-priority-pill:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--text-primary, #18181b);
+}
+
+.folio-priority-pill.is-active {
+  background: var(--folio-chip-bg);
+  border-color: var(--folio-card-border);
+  color: var(--text-primary, #18181b);
+  font-weight: 600;
+}
+
+.folio-tag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background: var(--folio-chip-bg);
+  color: var(--text-primary, #18181b);
+}
+
+.folio-tag-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary, #a1a1aa);
+  cursor: pointer;
+  padding: 0;
+}
+
+.folio-tag-remove:hover {
+  color: var(--text-primary, #18181b);
+}
+
+.folio-tag-input {
+  width: 110px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #18181b);
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+  padding: 3px 4px;
+}
+
+.folio-tag-input::placeholder {
+  color: var(--text-tertiary, #a1a1aa);
+}
+
+.folio-custom-field-label-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary, #71717a);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.folio-custom-field-label-input:focus {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--text-primary, #18181b);
+}
+
+.folio-custom-field-value-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.folio-custom-field-value-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.folio-add-prop-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin-top: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-tertiary, #71717a);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.folio-add-prop-btn:hover {
+  background: var(--bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--text-primary, #18181b);
+}
+
+.folio-add-prop-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  margin-top: 6px;
+  border-radius: 8px;
+  background: var(--folio-column-bg);
+}
+
+.folio-notes-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--folio-card-border);
+  background: var(--folio-card-bg);
+}
+
+.folio-notes-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary, #a1a1aa);
+}
+
+.folio-notes-textarea {
+  width: 100%;
+  min-height: 120px;
+  resize: none;
+  overflow: hidden;
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #18181b);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.65;
+  padding: 4px 0;
+  outline: none;
+}
+
+.folio-notes-textarea::placeholder {
+  color: var(--text-tertiary, #a1a1aa);
+}

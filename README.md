@@ -17,15 +17,31 @@ In Folio, **every task is also a folder**. Start with a simple to-do, or click i
 
 ---
 
-## Download & Install on Mac (M1 / Apple Silicon)
+## Download & Install on Mac (M1 / M2 / M3 / M4)
 
-### Prerequisites
+### Option 1: Direct Download (Recommended)
+
+No Terminal or Node.js required:
+
+1. Go to the [**Latest Release on GitHub**](https://github.com/amirhariri97/folio-tasks/releases/latest) and download **`Folio-1.0.0-arm64.dmg`**.
+2. Open the downloaded `.dmg` file and drag **Folio** into your **Applications** folder.
+3. Launch **Folio** from **Applications** or Spotlight.
+
+> **macOS Gatekeeper Tip (First Launch):**
+> Because Folio is distributed as an unsigned ad-hoc build without an Apple Developer certificate, macOS may show a warning the first time you open it:
+> 1. **Right-click (Control-click)** `Folio.app` in **Applications** and choose **Open**.
+> 2. Click **Open** in the confirmation dialog.
+> (You only need to do this once.)
+
+### Option 2: Build from Source
+
+#### Prerequisites
 
 - **macOS** on Apple Silicon (M1, M2, M3, or M4)
 - **Node.js 18+** (includes `npm`) — install from [nodejs.org](https://nodejs.org/) or via Homebrew (`brew install node`)
 - **Git** — preinstalled with Xcode Command Line Tools (`xcode-select --install`)
 
-### Step-by-Step Build & Install
+#### Step-by-Step Build & Install
 
 1. **Clone the repository:**
 
@@ -49,13 +65,7 @@ In Folio, **every task is also a folder**. Start with a simple to-do, or click i
 4. **Install Folio into Applications:**
    - Open `release/Folio-1.0.0-arm64.dmg` in Finder (or run `open release/Folio-1.0.0-arm64.dmg`).
    - Drag **Folio** into your **Applications** folder.
-   - Launch **Folio** from Applications or Spotlight.
-
-> **macOS Gatekeeper Tip (Local Unsigned Builds):**
-> Because this `.dmg` is built locally without an Apple Developer signing certificate, macOS may show a warning on first launch. To open it:
-> 1. **Right-click (Control-click)** `Folio.app` in **Applications** and choose **Open**.
-> 2. Click **Open** in the confirmation dialog.
-> (You only need to do this once.)
+   - Launch **Folio** from Applications or Spotlight (using the Gatekeeper tip above if prompted on first launch).
 
 ---
 

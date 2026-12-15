@@ -1,0 +1,63 @@
+name: Build & Release macOS (Apple Silicon)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: false
+        default: "v1.0.0"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-mac:
+    name: Build macOS arm64 (.dmg & .zip)
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build macOS Apple Silicon DMG & ZIP
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+        run: npm run dist:mac
+
+      - name: Determine release tag
+        id: tag
+        run: |
+          if [[ "${{ github.event_name }}" == "push" && "${{ github.ref_type }}" == "tag" ]]; then
+            echo "name=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=${{ inputs.tag || 'v1.0.0' }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload macOS release artifacts
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: Folio ${{ steps.tag.outputs.name }}
+          body: |
+            ## Folio for macOS (Apple Silicon — M1 / M2 / M3 / M4)
+
+            ### Install
+            1. Download **`Folio-1.0.0-arm64.dmg`** below.
+            2. Double-click the `.dmg` file and drag **Folio** into **Applications**.
+            3. On first launch, if macOS Gatekeeper warns that the app is from an unidentified developer, **Right-click (Control-click)** `Folio.app` in **Applications** → **Open** → **Open** (one-time step).
+          files: |
+            release/*.dmg
+            release/*.zip
